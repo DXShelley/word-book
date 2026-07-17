@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Word Book</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><div class="brand"><span class="mark">/w/</span><div><strong>Word Book</strong><small>个人词汇工作台</small></div></div><div class="header-tools"><div id="stats" class="stats"></div><button type="button" class="api-key" id="api-key" title="配置 API Key">API Key</button></div></header>
+    <main>
+      <section class="export-bar" aria-label="词条导出"><div class="export-copy"><p class="eyebrow">词条导出</p><h1>把词留在自己的工具里。</h1></div><div class="export-controls"><label for="export-scope">导出范围</label><select id="export-scope"><option value="weak">薄弱词</option><option value="">全部词条</option><option value="learning">学习中</option><option value="mastered">已掌握</option><option value="due">今日复习</option></select><div class="export-actions"><button type="button" id="copy-baicizhan">百词斩单词本格式</button><button type="button" id="export-csv">导出 CSV</button><button type="button" id="export-json">导出 JSON</button></div><p id="export-result" class="export-result" aria-live="polite"></p></div></section>
+      <section class="api-import" aria-labelledby="api-import-title"><div><p class="eyebrow">API 导入</p><h2 id="api-import-title">通过接口收录单词</h2><p class="api-hint">固定信息组只通过 <code>information</code> 读写；功能组使用版本化 JSON 扩展。</p><div class="field-table-wrap"><table class="field-table"><thead><tr><th>分组</th><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>词头</td><td><code>original</code> / <code>language</code></td><td>词头与语言</td></tr><tr><td>发音</td><td><code>phoneticUs</code> / <code>phoneticUk</code> / <code>audioUsUrl</code> / <code>audioUkUrl</code></td><td>保持原有英美音标与音频字段</td></tr><tr><td>信息组</td><td><code>information</code></td><td>词头、变体、义项级定义/翻译/语法/分类/例句/交叉引用、词形、搭配、习语、短语动词、关系、词源、词频档案与来源</td></tr><tr><td>功能组</td><td><code>featureGroups</code></td><td>动态数组，每项为 <code>key</code>、<code>version</code>、<code>data</code></td></tr></tbody></table></div></div><div class="api-examples"><article class="api-example"><div class="api-example-head"><span>导入单个单词</span><button type="button" class="copy-command" data-command="single" title="复制导入单词命令">复制</button></div><pre><code id="single-command"></code></pre></article><article class="api-example"><div class="api-example-head"><span>批量导入多个单词</span><button type="button" class="copy-command" data-command="batch" title="复制批量导入命令">复制</button></div><pre><code id="batch-command"></code></pre></article><p id="api-result" class="api-result" aria-live="polite"></p><a href="openapi.json" target="_blank" rel="noreferrer">查看完整 API 契约</a></div></section>
+      <nav><button class="tab active" data-status="">全部词条</button><button class="tab" data-status="weak">薄弱词</button><button class="tab" data-status="learning">学习中</button><button class="tab" data-status="mastered">已掌握</button><button class="tab" id="due">今日复习</button></nav>
+      <section id="word-list" aria-live="polite"></section>
+    </main>
+    <template id="word-item"><article class="word"><div class="word-main"><h2></h2><div class="phonetics"></div><p class="translation"></p></div><div class="meta"></div><div class="actions"><button class="audio-us" title="播放美音">US</button><button class="audio-uk" title="播放英音">UK</button><button class="edit" title="编辑首条释义">✎</button><button class="lookup" title="记录查询">查</button><button class="correct" title="记录答对">对</button><button class="wrong" title="记录答错">错</button><button class="master" title="标记已掌握">✓</button><button class="delete" title="删除">×</button></div></article></template>
+    <script src="app.js"></script>
+  </body>
+</html>

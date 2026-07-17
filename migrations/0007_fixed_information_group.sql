@@ -1,0 +1,14 @@
+ALTER TABLE words ADD COLUMN information_json TEXT NOT NULL DEFAULT '{"lemma":"","entryType":"word","variants":[],"definitions":[],"forms":[],"collocations":[],"idioms":[],"phrasalVerbs":[],"relations":[],"etymology":null,"frequencyProfiles":[],"provenance":[]}';
+ALTER TABLE words DROP COLUMN definitions_json;
+ALTER TABLE words DROP COLUMN forms_json;
+ALTER TABLE words DROP COLUMN collocations_json;
+ALTER TABLE words DROP COLUMN phrases_json;
+ALTER TABLE words DROP COLUMN synonyms_json;
+ALTER TABLE words DROP COLUMN antonyms_json;
+ALTER TABLE words DROP COLUMN word_family_json;
+ALTER TABLE words DROP COLUMN etymology;
+ALTER TABLE words DROP COLUMN frequency;
+ALTER TABLE words DROP COLUMN levels_json;
+ALTER TABLE words DROP COLUMN tags_json;
+ALTER TABLE words DROP COLUMN notes;
+ALTER TABLE words DROP COLUMN dictionary_source;

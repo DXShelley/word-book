@@ -1,0 +1,15 @@
+ALTER TABLE words ADD COLUMN part_of_speech_json TEXT;
+ALTER TABLE words ADD COLUMN definitions_json TEXT;
+ALTER TABLE words ADD COLUMN examples_json TEXT;
+ALTER TABLE words ADD COLUMN forms_json TEXT;
+ALTER TABLE words ADD COLUMN collocations_json TEXT;
+ALTER TABLE words ADD COLUMN phrases_json TEXT;
+ALTER TABLE words ADD COLUMN synonyms_json TEXT;
+ALTER TABLE words ADD COLUMN antonyms_json TEXT;
+ALTER TABLE words ADD COLUMN word_family_json TEXT;
+ALTER TABLE words ADD COLUMN etymology TEXT;
+ALTER TABLE words ADD COLUMN frequency INTEGER;
+ALTER TABLE words ADD COLUMN levels_json TEXT;
+ALTER TABLE words ADD COLUMN tags_json TEXT;
+ALTER TABLE words ADD COLUMN notes TEXT;
+ALTER TABLE words ADD COLUMN dictionary_source TEXT;
